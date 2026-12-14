@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>يوسف الكهربائي | خدمات التأسيس والصيانة والأنظمة الذكية</title>
+    <meta name="description" content="الموقع الرسمي ليوسف الكهربائي - متخصص في التأسيسات الكهربائية للمنازل والفلل، أنظمة الإضاءة الحديثة، لوحات التوزيع، وصيانة الأعطال بأعلى معايير الأمان.">
+    
+    <!-- خط القاهرة العربي الاحترافي -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة Tailwind CSS للتصميم المتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- مكتبة أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- إعدادات Tailwind المخصصة -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#080d1a',
+                        },
+                        electric: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- تنسيقات CSS مخصصة للرسوميات والحركة -->
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        /* خلفية شبكية هندسية لقسم البداية */
+        .hero-grid {
+            background-image: 
+                linear-gradient(to right, rgba(245, 158, 11, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(245, 158, 11, 0.06) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* تأثير التوهج الكهربائي */
+        .electric-glow {
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.35);
+        }
+        
+        .electric-glow:hover {
+            box-shadow: 0 0 35px rgba(245, 158, 11, 0.55);
+        }
+
+        /* حركة نبض خفيفة لأيقونة الطوارئ */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(245, 158, 11, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+        }
+        .pulse-badge {
+            animation: pulse-ring 2.5s infinite;
+        }
+
+        /* انتقالات ناعمة لبطاقات المشاريع */
+        .project-card {
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .project-card:hover {
+            transform: translateY(-6px);
+        }
+
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f59e0b;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- ==================== الشريط العلوي (Header & Navigation) ==================== -->
+    <header class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur-md border-b border-slate-800/80 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- الشعار واسم العلامة التجارية -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-950 shadow-lg group-hover:rotate-6 transition-transform">
+                        <i class="fa-solid fa-bolt text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl sm:text-2xl font-black text-white tracking-tight block leading-none">
+                            يوسف <span class="text-amber-400">الكهربائي</span>
+                        </span>
+                        <span class="text-xs text-slate-400 font-medium">دقة • أمان • احترافية</span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل للشاشات الكبيرة -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="text-slate-200 hover:text-amber-400 font-semibold transition-colors">الرئيسية</a>
+                    <a href="#services" class="text-slate-200 hover:text-amber-400 font-semibold transition-colors">خدماتنا</a>
+                    <a href="#portfolio" class="text-slate-200 hover:text-amber-400 font-semibold transition-colors">معرض الأعمال</a>
+                    <a href="#why-us" class="text-slate-200 hover:text-amber-400 font-semibold transition-colors">لماذا نحن؟</a>
+                    <a href="#contact" class="text-slate-200 hover:text-amber-400 font-semibold transition-colors">تواصل معنا</a>
+                </nav>
+
+                <!-- زر الطلب السريع وزر قائمة الجوال -->
+                <div class="flex items-center gap-3">
+                    <a href="#contact" class="hidden sm:inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl transition-all electric-glow text-sm">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                        <span>اطلب خدمة الآن</span>
+                    </a>
+                    
+                    <!-- زر القائمة للجوال -->
+                    <button id="mobile-menu-btn" aria-label="فتح القائمة" class="md:hidden text-slate-200 hover:text-amber-400 p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة الجوال المنسدلة -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-5 space-y-2">
+            <a href="#home" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 hover:text-amber-400 font-semibold">الرئيسية</a>
+            <a href="#services" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 hover:text-amber-400 font-semibold">خدماتنا</a>
+            <a href="#portfolio" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 hover:text-amber-400 font-semibold">معرض الأعمال والمشاريع</a>
+            <a href="#why-us" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 hover:text-amber-400 font-semibold">لماذا تختار يوسف؟</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl bg-amber-500 text-slate-950 font-bold text-center mt-2">اطلب خدمة الآن</a>
+        </div>
+    </header>
+
+    <!-- ==================== قسم البداية (Hero Section) ==================== -->
+    <section id="home" class="relative bg-slate-950 text-white hero-grid overflow-hidden pt-12 pb-20 lg:py-28">
+        <!-- إضاءات خلفية جمالية -->
+        <div class="absolute top-10 right-10 w-72 h-72 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 left-10 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- النصوص والأزرار -->
+                <div class="lg:col-span-7 text-center lg:text-right space-y-6">
+                    <div class="inline-flex items-center gap-2.5 bg-slate-900/90 border border-amber-500/30 px-4 py-2 rounded-full text-amber-400 text-sm font-bold">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400 pulse-badge"></span>
+                        <span>خبرة واحترافية في جميع الأعمال الكهربائية</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black leading-tight">
+                        حلول كهربائية متكاملة بأعلى معايير <span class="text-transparent bg-clip-text bg-gradient-to-l from-amber-400 to-yellow-200">الأمان والجودة</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        معكم <strong class="text-white">يوسف الكهربائي</strong>؛ نقدم خدمات التأسيس الكهربائي للفلل والمنازل والمحلات التجارية، تصميم وتنفيذ الإضاءات الحديثة (LED)، تجميع لوحات التوزيع، الأنظمة الذكية، وصيانة الأعطال بدقة وإتقان.
+                    </p>
+
+                    <!-- أزرار التواصل المباشر -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a id="hero-whatsapp-btn" href="https://wa.me/966543178411?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%88%D8%B3%D9%81%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A%D8%A9" target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-7 py-4 rounded-2xl transition-all shadow-lg shadow-emerald-500/20 text-base">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <span>تواصل عبر واتساب</span>
+                        </a>
+
+                        <a id="hero-phone-btn" href="tel:+966543178411"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-7 py-4 rounded-2xl transition-all electric-glow text-base">
+                            <i class="fa-solid fa-phone-volume text-lg"></i>
+                            <span>اتصال مباشر الآن</span>
+                        </a>
+
+                        <a href="#portfolio"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 font-bold px-6 py-4 rounded-2xl transition-all text-base">
+                            <i class="fa-regular fa-images text-amber-400"></i>
+                            <span>شاهد أعمالي</span>
+                        </a>
+                    </div>
+
+                    <!-- مؤشرات سريعة -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-black text-amber-400">+150</div>
+                            <div class="text-xs sm:text-sm text-slate-400">مشروع منجز</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-black text-cyan-400">100%</div>
+                            <div class="text-xs sm:text-sm text-slate-400">معايير أمان</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-black text-amber-400">24/7</div>
+                            <div class="text-xs sm:text-sm text-slate-400">دعم وصيانة</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بطاقة العرض البصرية -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md lg:max-w-full">
+                        <!-- إطار زخرفي -->
+                        <div class="absolute -inset-2 bg-gradient-to-tr from-amber-500 via-cyan-500 to-amber-400 rounded-3xl opacity-30 blur-lg"></div>
+                        
+                        <div class="relative bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=80" 
+                                 onerror="this.src='https://placehold.co/800x650/0f172a/f59e0b?text=%D9%8A%D9%88%D8%B3%D9%81+%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A'"
+                                 alt="يوسف الكهربائي - فحص وتركيب لوحات الكهرباء" 
+                                 class="w-full h-80 sm:h-96 object-cover object-center">
+                            
+                            <div class="p-6 bg-gradient-to-t from-slate-950 via-slate-900 to-slate-900/95">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">إشراف وتنفيذ مباشر</span>
+                                        <h3 class="text-lg font-bold text-white mt-0.5">تأسيس وتشطيب كافة المشاريع</h3>
+                                    </div>
+                                    <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                                        <i class="fa-solid fa-shield-halved text-xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== قسم الخدمات (Services Section) ==================== -->
+    <section id="services" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- عنوان القسم -->
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-amber-100 text-amber-800 font-bold text-sm">خدماتنا المتخصصة</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-900">كل ما تحتاجه في عالم الكهرباء</h2>
+                <p class="text-slate-600 text-base sm:text-lg">نقدم باقة متكاملة من الخدمات الكهربائية للمنازل، الفلل، المكاتب، والمشاريع التجارية بأحدث الأدوات والمعدات.</p>
+            </div>
+
+            <!-- شبكة البطاقات -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- خدمة 1 -->
+                <div class="group bg-slate-50 hover:bg-slate-900 border border-slate-200/80 hover:border-amber-500/50 rounded-3xl p-8 transition-all duration-300 shadow-sm hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-500/15 group-hover:bg-amber-500 text-amber-600 group-hover:text-slate-950 flex items-center justify-center text-2xl mb-6 transition-colors">
+                        <i class="fa-solid fa-house-chimney-crack"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 group-hover:text-white mb-3 transition-colors">التأسيسات الكهربائية للمنازل والفلل</h3>
+                    <p class="text-slate-600 group-hover:text-slate-300 leading-relaxed text-sm sm:text-base transition-colors">
+                        تمديد المواسير والأسلاك الكهربائية للمباني قيد الإنشاء والتشطيب وفق المخططات الهندسية المعتمدة وتوزيع الأحمال بدقة.
+                    </p>
+                </div>
+
+                <!-- خدمة 2 -->
+                <div class="group bg-slate-50 hover:bg-slate-900 border border-slate-200/80 hover:border-amber-500/50 rounded-3xl p-8 transition-all duration-300 shadow-sm hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 group-hover:bg-cyan-400 text-cyan-600 group-hover:text-slate-950 flex items-center justify-center text-2xl mb-6 transition-colors">
+                        <i class="fa-solid fa-server"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 group-hover:text-white mb-3 transition-colors">تركيب لوحات التوزيع والقواطع</h3>
+                    <p class="text-slate-600 group-hover:text-slate-300 leading-relaxed text-sm sm:text-base transition-colors">
+                        تجميع وترتيب لوحات التوزيع الرئيسية والفرعية (DB) وتركيب قواطع الحماية من التسرب الأرضي وزيادة التيار باحترافية عالية.
+                    </p>
+                </div>
+
+                <!-- خدمة 3 -->
+                <div class="group bg-slate-50 hover:bg-slate-900 border border-slate-200/80 hover:border-amber-500/50 rounded-3xl p-8 transition-all duration-300 shadow-sm hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-500/15 group-hover:bg-amber-500 text-amber-600 group-hover:text-slate-950 flex items-center justify-center text-2xl mb-6 transition-colors">
+                        <i class="fa-regular fa-lightbulb"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 group-hover:text-white mb-3 transition-colors">أنظمة الإضاءة الحديثة والليد (LED)</h3>
+                    <p class="text-slate-600 group-hover:text-slate-300 leading-relaxed text-sm sm:text-base transition-colors">
+                        تركيب الإضاءات المخفية، البروفايل ليد، السبوت لايت، الثريات الفاخرة، وإضاءات الواجهات والحدائق الخارجية بلمسة جمالية.
+                    </p>
+                </div>
+
+                <!-- خدمة 4 -->
+                <div class="group bg-slate-50 hover:bg-slate-900 border border-slate-200/80 hover:border-amber-500/50 rounded-3xl p-8 transition-all duration-300 shadow-sm hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-2xl bg-rose-500/15 group-hover:bg-rose-500 text-rose-600 group-hover:text-white flex items-center justify-center text-2xl mb-6 transition-colors">
+                        <i class="fa-solid fa-bolt-lightning"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 group-hover:text-white mb-3 transition-colors">صيانة الأعطال الكهربائية الطارئة</h3>
+                    <p class="text-slate-600 group-hover:text-slate-300 leading-relaxed text-sm sm:text-base transition-colors">
+                        كشف وإصلاح التماس الكهرباء، انقطاع التيار المفاجئ، تلف المفاتيح والأفياش، وفحص الأحمال بأجهزة قياس دقيقة.
+                    </p>
+                </div>
+
+                <!-- خدمة 5 -->
+                <div class="group bg-slate-50 hover:bg-slate-900 border border-slate-200/80 hover:border-amber-500/50 rounded-3xl p-8 transition-all duration-300 shadow-sm hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-2xl bg-indigo-500/15 group-hover:bg-indigo-500 text-indigo-600 group-hover:text-white flex items-center justify-center text-2xl mb-6 transition-colors">
+                        <i class="fa-solid fa-wifi"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 group-hover:text-white mb-3 transition-colors">تمديد الشبكات والأنظمة الذكية</h3>
+                    <p class="text-slate-600 group-hover:text-slate-300 leading-relaxed text-sm sm:text-base transition-colors">
+                        تجهيز المنازل الذكية (Smart Home) للتحكم بالإضاءة والتكييف والستائر عبر الجوال، وتمديد كابلات الشبكة وكاميرات المراقبة.
+                    </p>
+                </div>
+
+                <!-- خدمة 6 -->
+                <div class="group bg-slate-50 hover:bg-slate-900 border border-slate-200/80 hover:border-amber-500/50 rounded-3xl p-8 transition-all duration-300 shadow-sm hover:shadow-xl">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 group-hover:bg-emerald-500 text-emerald-600 group-hover:text-slate-950 flex items-center justify-center text-2xl mb-6 transition-colors">
+                        <i class="fa-solid fa-solar-panel"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 group-hover:text-white mb-3 transition-colors">أنظمة الطاقة الشمسية والإنفرتر</h3>
+                    <p class="text-slate-600 group-hover:text-slate-300 leading-relaxed text-sm sm:text-base transition-colors">
+                        توصيل وتركيب منظومات الطاقة الشمسية، البطاريات، ومحولات الطاقة (Inverter) وربطها بلوحة المنزل الرئيسية بأمان تام.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== قسم معرض الأعمال والمشاريع (Portfolio & Gallery) ==================== -->
+    <section id="portfolio" class="py-20 bg-slate-100 border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- رأس القسم وزر إضافة مشروع للمعاينة -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div class="space-y-3">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-slate-900 text-amber-400 font-bold text-sm">معرض الصور والمشاريع</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-slate-900">أحدث أعمال ومشاريع يوسف</h2>
+                    <p class="text-slate-600 max-w-2xl">نماذج حقيقية من أعمال التأسيس، التشطيب، الإضاءة الديكورية، وتجميع اللوحات الكهربائية. اضغط على أي صورة للتكبير والتفاصيل.</p>
+                </div>
+
+                <!-- زر تفاعلي ليوسف لتجربة إضافة صور مشاريعه -->
+                <button id="open-add-modal-btn" class="self-start md:self-auto inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-amber-400 border border-amber-500/30 font-bold px-5 py-3 rounded-2xl shadow-md transition-all text-sm">
+                    <i class="fa-solid fa-plus-circle"></i>
+                    <span>إضافة مشروع / صورة (معاينة)</span>
+                </button>
+            </div>
+
+            <!-- أزرار التصفية (التصنيفات) -->
+            <div id="filter-buttons" class="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-10">
+                <button data-filter="all" class="filter-btn active bg-amber-500 text-slate-950 font-bold px-5 py-2.5 rounded-xl shadow-sm transition-all text-sm sm:text-base">
+                    الكل
+                </button>
+                <button data-filter="installations" class="filter-btn bg-white hover:bg-slate-200 text-slate-700 font-bold px-5 py-2.5 rounded-xl border border-slate-200 transition-all text-sm sm:text-base">
+                    تأسيسات كهربائية
+                </button>
+                <button data-filter="lighting" class="filter-btn bg-white hover:bg-slate-200 text-slate-700 font-bold px-5 py-2.5 rounded-xl border border-slate-200 transition-all text-sm sm:text-base">
+                    إضاءة حديثة
+                </button>
+                <button data-filter="panels" class="filter-btn bg-white hover:bg-slate-200 text-slate-700 font-bold px-5 py-2.5 rounded-xl border border-slate-200 transition-all text-sm sm:text-base">
+                    لوحات كهربائية
+                </button>
+                <button data-filter="maintenance" class="filter-btn bg-white hover:bg-slate-200 text-slate-700 font-bold px-5 py-2.5 rounded-xl border border-slate-200 transition-all text-sm sm:text-base">
+                    صيانة وأنظمة ذكية
+                </button>
+            </div>
+
+            <!-- شبكة عرض المشاريع (يتم تعبئتها تلقائياً عبر الجافاسكربت لسهولة التعديل والإضافة) -->
+            <div id="projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- سيتم حقن بطاقات المشاريع هنا -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== قسم لماذا تختار يوسف (Trust Indicators) ==================== -->
+    <section id="why-us" class="py-20 bg-slate-950 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-amber-500/15 text-amber-400 font-bold text-sm">الجودة أولاً</span>
+                <h2 class="text-3xl sm:text-4xl font-black">لماذا يثق العملاء في يوسف الكهربائي؟</h2>
+                <p class="text-slate-400">نلتزم بأعلى المواصفات الفنية لضمان سلامة منزلك وعائلتك واستدامة الشبكة الكهربائية لسنوات طويلة.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-slate-900/90 border border-slate-800 p-7 rounded-3xl text-center space-y-4 hover:border-amber-500/40 transition-colors">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-3xl">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <h3 class="text-xl font-bold">التزام تام بالمواعيد</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">نحترم وقت العميل وننجز الأعمال في الجدول الزمني المتفق عليه دون تأخير.</p>
+                </div>
+
+                <div class="bg-slate-900/90 border border-slate-800 p-7 rounded-3xl text-center space-y-4 hover:border-cyan-500/40 transition-colors">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-3xl">
+                        <i class="fa-solid fa-helmet-safety"></i>
+                    </div>
+                    <h3 class="text-xl font-bold">معايير أمان عالية</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">تطبيق كود البناء وأنظمة التأريض والحماية من الالتماس الكهربائي بدقة متناهية.</p>
+                </div>
+
+                <div class="bg-slate-900/90 border border-slate-800 p-7 rounded-3xl text-center space-y-4 hover:border-emerald-500/40 transition-colors">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-3xl">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="text-xl font-bold">ضمان على الأعمال</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">نقدم ضماناً حقيقياً على جودة التمديدات والتركيبات الكهربائية المنفذة.</p>
+                </div>
+
+                <div class="bg-slate-900/90 border border-slate-800 p-7 rounded-3xl text-center space-y-4 hover:border-amber-500/40 transition-colors">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-3xl">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+                    <h3 class="text-xl font-bold">أسعار تنافسية</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">تسعير واضح وعادل يناسب حجم العمل مع المساعدة في اختيار أفضل الخامات.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== قسم التواصل وطلب الخدمة (Contact & Booking) ==================== -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-800">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    
+                    <!-- معلومات التواصل المباشر -->
+                    <div class="lg:col-span-5 bg-gradient-to-br from-slate-950 to-slate-900 p-8 sm:p-12 text-white flex flex-col justify-between border-b lg:border-b-0 lg:border-l border-slate-800">
+                        <div class="space-y-6">
+                            <span class="inline-block px-3.5 py-1 rounded-full bg-amber-500/15 text-amber-400 font-bold text-sm">تواصل معنا</span>
+                            <h2 class="text-3xl font-black leading-snug">هل لديك مشروع كهربائي أو عطل طارئ؟</h2>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                                لا تتردد في الاتصال المباشر أو إرسال تفاصيل طلبك عبر الواتساب، وسأكون سعيداً بخدمتك وتقديم الاستشارة الفنية المناسبة.
+                            </p>
+
+                            <div class="space-y-4 pt-4">
+                                <a id="contact-phone-link" href="tel:+966543178411" class="flex items-center gap-4 p-4 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-800 transition-colors">
+                                    <div class="w-12 h-12 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center text-xl shrink-0">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-slate-400">رقم الهاتف المباشر</div>
+                                        <div id="display-phone-number" class="text-lg font-extrabold text-white" dir="ltr">+966 54 317 8411</div>
+                                    </div>
+                                </a>
+
+                                <a id="contact-whatsapp-link" href="https://wa.me/966543178411" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-800 transition-colors">
+                                    <div class="w-12 h-12 rounded-xl bg-emerald-500 text-slate-950 flex items-center justify-center text-2xl shrink-0">
+                                        <i class="fa-brands fa-whatsapp"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-slate-400">محادثة واتساب فورية</div>
+                                        <div class="text-lg font-extrabold text-emerald-400">راسل يوسف الآن</div>
+                                    </div>
+                                </a>
+
+                                <div class="flex items-center gap-4 p-4 rounded-2xl bg-slate-900/60 border border-slate-800/80">
+                                    <div class="w-12 h-12 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-xl shrink-0">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-slate-400">نطاق الخدمة وساعات العمل</div>
+                                        <div class="text-sm font-bold text-slate-200">جميع الأحياء • يومياً من 8 صباحاً حتى 10 مساءً</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- نموذج إرسال طلب سريع عبر واتساب -->
+                    <div class="lg:col-span-7 p-8 sm:p-12 bg-white">
+                        <h3 class="text-2xl font-black text-slate-900 mb-2">اطلب معاينة أو عرض سعر سريع</h3>
+                        <p class="text-slate-500 text-sm mb-6">املأ البيانات التالية وسيتم تجهيز رسالة منظمة وإرسالها مباشرة إلى واتساب يوسف الكهربائي.</p>
+
+                        <form id="whatsapp-booking-form" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="client-name" class="block text-sm font-bold text-slate-700 mb-2">الاسم الكريم *</label>
+                                    <input type="text" id="client-name" required placeholder="مثال: أبو عبدالله"
+                                           class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all text-slate-900">
+                                </div>
+
+                                <div>
+                                    <label for="client-location" class="block text-sm font-bold text-slate-700 mb-2">الحي / المنطقة *</label>
+                                    <input type="text" id="client-location" required placeholder="مثال: حي النرجس"
+                                           class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all text-slate-900">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="service-type" class="block text-sm font-bold text-slate-700 mb-2">نوع الخدمة المطلوبة *</label>
+                                <select id="service-type" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all text-slate-900 font-semibold">
+                                    <option value="تأسيس كهرباء منزل / فيلا">تأسيس كهرباء منزل / فيلا</option>
+                                    <option value="تركيب إضاءة حديثة وليد (LED)">تركيب إضاءة حديثة وليد (LED)</option>
+                                    <option value="تجميع أو صيانة لوحة كهرباء">تجميع أو صيانة لوحة كهرباء</option>
+                                    <option value="صيانة عطل كهربائي طارئ">صيانة عطل كهربائي طارئ</option>
+                                    <option value="أنظمة منزل ذكي / شبكات">أنظمة منزل ذكي / شبكات</option>
+                                    <option value="أخرى">خدمة كهربائية أخرى</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="service-details" class="block text-sm font-bold text-slate-700 mb-2">تفاصيل إضافية (اختياري)</label>
+                                <textarea id="service-details" rows="3" placeholder="اكتب وصفاً مختصراً للعمل المطلوب أو الوقت المناسب للتواصل..."
+                                          class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all text-slate-900"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full inline-flex items-center justify-center gap-3 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black py-4 px-6 rounded-2xl shadow-lg transition-all text-base">
+                                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                                <span>إرسال الطلب عبر واتساب الآن</span>
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== التذييل (Footer) ==================== -->
+    <footer class="bg-slate-950 text-slate-400 border-t border-slate-900 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-amber-500 flex items-center justify-center text-slate-950">
+                    <i class="fa-solid fa-bolt text-sm"></i>
+                </div>
+                <span class="text-white font-bold text-lg">يوسف الكهربائي</span>
+            </div>
+            
+            <p class="text-sm text-center">
+                جميع الحقوق محفوظة &copy; <span id="current-year"></span> يوسف الكهربائي — جودة وأمان في كل توصيلة.
+            </p>
+
+            <a href="#home" class="inline-flex items-center gap-1.5 text-sm text-amber-400 hover:text-amber-300 font-bold">
+                <span>العودة للأعلى</span>
+                <i class="fa-solid fa-arrow-up"></i>
+            </a>
+        </div>
+    </footer>
+
+    <!-- ==================== نافذة تكبير الصورة وتفاصيل المشروع (Lightbox Modal) ==================== -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl relative animate-fade-in">
+            
+            <!-- زر الإغلاق -->
+            <button id="close-lightbox" aria-label="إغلاق" class="absolute top-4 left-4 z-10 w-10 h-10 rounded-full bg-slate-950/80 hover:bg-amber-500 text-white hover:text-slate-950 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+
+            <div class="grid grid-cols-1 md:grid-cols-12">
+                <div class="md:col-span-7 bg-black flex items-center justify-center">
+                    <img id="lightbox-img" src="" alt="" class="w-full max-h-[70vh] object-contain">
+                </div>
+                <div class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <span id="lightbox-category" class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-400 text-xs font-bold"></span>
+                        <h3 id="lightbox-title" class="text-2xl font-black text-white"></h3>
+                        <p id="lightbox-desc" class="text-slate-300 text-sm leading-relaxed"></p>
+                        
+                        <div class="pt-3 border-t border-slate-800 space-y-2 text-xs text-slate-400">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-location-dot text-amber-400"></i>
+                                <span id="lightbox-location"></span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-regular fa-calendar text-cyan-400"></i>
+                                <span id="lightbox-date"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a id="lightbox-inquire-btn" href="#contact" class="w-full inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-3 px-4 rounded-xl transition-colors text-sm">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>اطلب عملاً مشابهاً</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة إضافة مشروع جديد للمعاينة (Add Project Modal) ==================== -->
+    <div id="add-project-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-200 mb-5">
+                <h3 class="text-xl font-black text-slate-900">إضافة مشروع جديد للمعرض</h3>
+                <button id="close-add-modal" aria-label="إغلاق" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="add-project-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">عنوان المشروع *</label>
+                    <input type="text" id="new-proj-title" required placeholder="مثال: تشطيب إضاءة فيلا مودرن"
+                           class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-amber-500 outline-none text-sm">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">التصنيف *</label>
+                        <select id="new-proj-category" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-amber-500 outline-none text-sm font-semibold">
+                            <option value="installations">تأسيسات كهربائية</option>
+                            <option value="lighting">إضاءة حديثة</option>
+                            <option value="panels">لوحات كهربائية</option>
+                            <option value="maintenance">صيانة وأنظمة ذكية</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">الموقع / الحي</label>
+                        <input type="text" id="new-proj-location" placeholder="مثال: حي الياسمين"
+                               class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-amber-500 outline-none text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">اختر صورة من جهازك أو ضع رابطاً</label>
+                    <input type="file" id="new-proj-file" accept="image/*"
+                           class="w-full text-sm text-slate-600 file:ml-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-amber-100 file:text-amber-800 hover:file:bg-amber-200 cursor-pointer mb-2">
+                    <input type="url" id="new-proj-url" placeholder="أو الصق رابط الصورة المباشر هنا (https://...)"
+                           class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-amber-500 outline-none text-sm" dir="ltr">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">وصف العمل المنفذ *</label>
+                    <textarea id="new-proj-desc" rows="2" required placeholder="اشرح تفاصيل العمل الكهربائي باختصار..."
+                              class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-amber-500 outline-none text-sm"></textarea>
+                </div>
+
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900">
+                    <i class="fa-solid fa-circle-info ml-1 text-amber-600"></i>
+                    يتم حفظ الإضافات التجريبية في متصفحك تلقائياً. لتثبيت الصور بشكل دائم لجميع الزوار، يمكنك تعديل قائمة <code class="font-bold">projectsData</code> في الكود.
+                </div>
+
+                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-black py-3 rounded-xl shadow transition-all">
+                    نشر المشروع في المعرض
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== إشعار منبثق أنيق (Toast Notification) ==================== -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white border border-amber-500/40 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
+        <i class="fa-solid fa-circle-check text-amber-400 text-lg"></i>
+        <span id="toast-message" class="text-sm font-bold"></span>
+    </div>
+
+    <!-- ==================== كود الجافاسكربت التفاعلي ==================== -->
+    <script>
+        // =========================================================================
+        // إعدادات بيانات يوسف الكهربائي (يمكنك تعديل رقم الهاتف هنا ليتم تحديثه في كل الصفحة)
+        // =========================================================================
+        const YOUSSEF_CONFIG = {
+            phoneClean: "966543178411",         // رقم الواتساب والاتصال بصيغة دولية بدون +
+            phoneDisplay: "+966 54 317 8411",   // شكل الرقم الذي يظهر للزوار
+            name: "يوسف الكهربائي"
+        };
+
+        // =========================================================================
+        // قائمة المشاريع والأعمال (لتغيير الصور بشكل دائم، استبدل روابط image أدناه)
+        // =========================================================================
+        const defaultProjects = [
+            {
+                id: 1,
+                title: "تجميع لوحة توزيع رئيسية 3 فاز",
+                category: "panels",
+                categoryLabel: "لوحات كهربائية",
+                location: "فيلا سكنية - حي الملقا",
+                date: "2026",
+                image: "https://images.unsplash.com/photo-1558402529-d2638a7023e9?auto=format&fit=crop&w=800&q=80",
+                description: "تنظيم وتجميع لوحة كهرباء رئيسية مع ترقيم كافة القواطع وتوزيع الأحمال بدقة عالية لضمان الحماية والأمان."
+            },
+            {
+                id: 2,
+                title: "إضاءة بروفايل ليد وسبوت لايت",
+                category: "lighting",
+                categoryLabel: "إضاءة حديثة",
+                location: "مجلس وصالة استقبال",
+                date: "2026",
+                image: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=800&q=80",
+                description: "تنفيذ إضاءة ديكورية مخفية مع بروفايل ليد خطي وسبوت لايت مانع للتوهج يعطي إضاءة دافئة ومريحة للعين."
+            },
+            {
+                id: 3,
+                title: "تأسيس تمديدات كهربائية كاملة",
+                category: "installations",
+                categoryLabel: "تأسيسات كهربائية",
+                location: "مشروع عمارة سكنية",
+                date: "2025",
+                image: "https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?auto=format&fit=crop&w=800&q=80",
+                description: "تمديد المواسير وسحب الأسلاك المعتمدة مع تأسيس نقاط الشبكة والإنتركوم وكاميرات المراقبة قبل اللياسة."
+            },
+            {
+                id: 4,
+                title: "إضاءة خارجية للواجهات والحدائق",
+                category: "lighting",
+                categoryLabel: "إضاءة حديثة",
+                location: "واجهة فيلا مودرن",
+                date: "2025",
+                image: "https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?auto=format&fit=crop&w=800&q=80",
+                description: "تركيب كشافات وإضاءات خارجية مقاومة للعوامل الجوية والغبار (IP65) لإبراز جمال التصميم المعماري ليلاً."
+            },
+            {
+                id: 5,
+                title: "فحص وصيانة لوحة تحكم وأحمال",
+                category: "maintenance",
+                categoryLabel: "صيانة وأنظمة ذكية",
+                location: "مجمع مكاتب تجارية",
+                date: "2026",
+                image: "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=800&q=80",
+                description: "فحص حراري وقياس توازن الأحمال الكهربائية ومعالجة التوصيلات الضعيفة لضمان استقرار التيار."
+            },
+            {
+                id: 6,
+                title: "تجهيز مفاتيح ذكية وتحكم عن بعد",
+                category: "maintenance",
+                categoryLabel: "صيانة وأنظمة ذكية",
+                location: "شقة ذكية - الدور العلوي",
+                date: "2026",
+                image: "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=800&q=80",
+                description: "تركيب مفاتيح لمس ذكية مرتبطة بالواي فاي للتحكم بالإضاءة والستائر عبر الهاتف والأوامر الصوتية."
+            }
+        ];
+
+        // تحميل المشاريع المحفوظة محلياً إن وجدت ودمجها مع المشاريع الأساسية
+        let savedCustomProjects = [];
+        try {
+            const stored = localStorage.getItem('youssef_custom_projects');
+            if (stored) savedCustomProjects = JSON.parse(stored);
+        } catch (e) {
+            console.warn('تعذر الوصول للتخزين المحلي:', e);
+        }
+
+        let allProjects = [...savedCustomProjects, ...defaultProjects];
+        let currentFilter = 'all';
+
+        // دالة إظهار إشعار أنيق للمستخدم
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        // دالة عرض بطاقات المشاريع في الشبكة
+        function renderProjects(filter = 'all') {
+            const grid = document.getElementById('projects-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' 
+                ? allProjects 
+                : allProjects.filter(p => p.category === filter);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-white rounded-3xl border border-slate-200">
+                        <i class="fa-regular fa-folder-open text-4xl text-slate-400 mb-3"></i>
+                        <p class="text-slate-600 font-bold">لا توجد مشاريع في هذا التصنيف حالياً.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(project => {
+                const card = document.createElement('article');
+                card.className = 'project-card group bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl flex flex-col cursor-pointer';
+                
+                card.innerHTML = `
+                    <div class="relative h-60 overflow-hidden bg-slate-900">
+                        <img src="${project.image}" 
+                             onerror="this.src='https://placehold.co/800x600/0f172a/f59e0b?text=%D9%85%D8%B4%D8%B1%D9%88%D8%B9+%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A'"
+                             alt="${project.title}" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-80"></div>
+                        
+                        <span class="absolute top-4 right-4 bg-slate-950/85 backdrop-blur-md text-amber-400 text-xs font-bold px-3.5 py-1.5 rounded-full border border-amber-500/30">
+                            ${project.categoryLabel}
+                        </span>
+
+                        <div class="absolute bottom-4 left-4 w-10 h-10 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all shadow-lg">
+                            <i class="fa-solid fa-expand"></i>
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="text-lg font-extrabold text-slate-900 group-hover:text-amber-600 transition-colors mb-2">${project.title}</h3>
+                            <p class="text-slate-600 text-sm line-clamp-2 leading-relaxed">${project.description}</p>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-semibold">
+                            <span><i class="fa-solid fa-location-dot text-amber-500 ml-1"></i>${project.location || 'موقع المشروع'}</span>
+                            <span>${project.date || ''}</span>
+                        </div>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => openLightbox(project));
+                grid.appendChild(card);
+            });
+        }
+
+        // فتح نافذة تكبير الصورة (Lightbox)
+        function openLightbox(project) {
+            const modal = document.getElementById('lightbox-modal');
+            document.getElementById('lightbox-img').src = project.image;
+            document.getElementById('lightbox-img').alt = project.title;
+            document.getElementById('lightbox-category').textContent = project.categoryLabel;
+            document.getElementById('lightbox-title').textContent = project.title;
+            document.getElementById('lightbox-desc').textContent = project.description;
+            document.getElementById('lightbox-location').textContent = project.location || 'غير محدد';
+            document.getElementById('lightbox-date').textContent = project.date ? `سنة التنفيذ: ${project.date}` : 'تم التنفيذ بإشراف يوسف الكهربائي';
+
+            const waMessage = encodeURIComponent(`السلام عليكم يوسف، أعجبني مشروع "${project.title}" في معرض أعمالك وأرغب في الاستفسار عن عمل مشابه.`);
+            const inquireBtn = document.getElementById('lightbox-inquire-btn');
+            inquireBtn.href = `https://wa.me/${YOUSSEF_CONFIG.phoneClean}?text=${waMessage}`;
+            inquireBtn.target = '_blank';
+
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // تهيئة الصفحة عند التحميل
+        document.addEventListener('DOMContentLoaded', () => {
+            // تحديث السنة الحالية وأرقام الهواتف من الإعدادات
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            document.getElementById('display-phone-number').textContent = YOUSSEF_CONFIG.phoneDisplay;
+            document.getElementById('hero-phone-btn').href = `tel:+${YOUSSEF_CONFIG.phoneClean}`;
+            document.getElementById('contact-phone-link').href = `tel:+${YOUSSEF_CONFIG.phoneClean}`;
+            document.getElementById('contact-whatsapp-link').href = `https://wa.me/${YOUSSEF_CONFIG.phoneClean}`;
+
+            // عرض المشاريع
+            renderProjects();
+
+            // قائمة الجوال
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // أزرار تصفية المشاريع
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-amber-500', 'text-slate-950', 'active');
+                        b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                    });
+                    btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                    btn.classList.add('bg-amber-500', 'text-slate-950', 'active');
+
+                    currentFilter = btn.getAttribute('data-filter');
+                    renderProjects(currentFilter);
+                });
+            });
+
+            // أحداث إغلاق Lightbox
+            document.getElementById('close-lightbox').addEventListener('click', closeLightbox);
+            document.getElementById('lightbox-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'lightbox-modal') closeLightbox();
+            });
+
+            // أحداث نافذة إضافة مشروع جديد
+            const addModal = document.getElementById('add-project-modal');
+            document.getElementById('open-add-modal-btn').addEventListener('click', () => {
+                addModal.classList.remove('hidden');
+            });
+            document.getElementById('close-add-modal').addEventListener('click', () => {
+                addModal.classList.add('hidden');
+            });
+            addModal.addEventListener('click', (e) => {
+                if (e.target.id === 'add-project-modal') addModal.classList.add('hidden');
+            });
+
+            // معالجة إضافة مشروع جديد (يدعم رفع ملف صورة من الجهاز أو رابط URL)
+            document.getElementById('add-project-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const title = document.getElementById('new-proj-title').value.trim();
+                const categorySelect = document.getElementById('new-proj-category');
+                const category = categorySelect.value;
+                const categoryLabel = categorySelect.options[categorySelect.selectedIndex].text;
+                const location = document.getElementById('new-proj-location').value.trim() || 'مشروع جديد';
+                const desc = document.getElementById('new-proj-desc').value.trim();
+                const fileInput = document.getElementById('new-proj-file');
+                const urlInput = document.getElementById('new-proj-url').value.trim();
+
+                const saveAndRender = (imageSrc) => {
+                    const newProject = {
+                        id: Date.now(),
+                        title,
+                        category,
+                        categoryLabel,
+                        location,
+                        date: new Date().getFullYear().toString(),
+                        image: imageSrc || 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80',
+                        description: desc
+                    };
+
+                    savedCustomProjects.unshift(newProject);
+                    allProjects = [...savedCustomProjects, ...defaultProjects];
+                    
+                    try {
+                        localStorage.setItem('youssef_custom_projects', JSON.stringify(savedCustomProjects));
+                    } catch (err) {
+                        console.warn('حجم الصورة كبير للتخزين المحلي، ستظهر في الجلسة الحالية فقط.');
+                    }
+
+                    renderProjects(currentFilter);
+                    e.target.reset();
+                    addModal.classList.add('hidden');
+                    showToast('تمت إضافة المشروع بنجاح إلى معرض الأعمال!');
+                };
+
+                if (fileInput.files && fileInput.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        saveAndRender(event.target.result);
+                    };
+                    reader.readAsDataURL(fileInput.files[0]);
+                } else {
+                    saveAndRender(urlInput);
+                }
+            });
+
+            // نموذج الحجز وإرسال رسالة واتساب جاهزة
+            document.getElementById('whatsapp-booking-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('client-name').value.trim();
+                const location = document.getElementById('client-location').value.trim();
+                const service = document.getElementById('service-type').value;
+                const details = document.getElementById('service-details').value.trim();
+
+                let text = `السلام عليكم *${YOUSSEF_CONFIG.name}*،\n`;
+                text += `لدي طلب خدمة كهربائية:\n`;
+                text += `• *الاسم:* ${name}\n`;
+                text += `• *الموقع:* ${location}\n`;
+                text += `• *الخدمة:* ${service}\n`;
+                if (details) {
+                    text += `• *التفاصيل:* ${details}\n`;
+                }
+
+                const waUrl = `https://wa.me/${YOUSSEF_CONFIG.phoneClean}?text=${encodeURIComponent(text)}`;
+                window.open(waUrl, '_blank', 'noopener,noreferrer');
+                showToast('جاري تحويلك إلى تطبيق واتساب لإرسال الطلب...');
+            });
+        });
+    </script>
+</body>
+</html>
